@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FontToPNG Pro | @hsn_said2410</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Bebas+Neue&family=Montserrat:wght@800&family=Space+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="header">
+                <div class="brand">FONT<span>ARCH</span></div>
+                <div class="version">v7.0 PRO</div>
+            </div>
+            
+            <div class="scroll-area">
+                <div class="group">
+                    <label>Main Content</label>
+                    <input type="text" id="textInput" value="TEXT PREVIEW" placeholder="Enter text...">
+                    <div class="dual-input">
+                        <div class="field">
+                            <span>Size</span>
+                            <input type="number" id="fontSize" value="150">
+                        </div>
+                        <div class="field">
+                            <span>Color</span>
+                            <input type="color" id="textColor" value="#6366f1">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group">
+                    <label>Font Library</label>
+                    <select id="fontLibrary">
+                        <option value="'Plus Jakarta Sans', sans-serif">Jakarta Sans (Default)</option>
+                        <option value="'Bebas Neue', cursive">Bebas Neue (Heavy)</option>
+                        <option value="'Montserrat', sans-serif">Montserrat (Extra Bold)</option>
+                        <option value="'Space Mono', monospace">Space Mono (Code)</option>
+                        <option value="custom">-- UPLOAD CUSTOM --</option>
+                    </select>
+                </div>
+
+                <div class="group" id="customUploadArea">
+                    <label>Upload External Font</label>
+                    <div class="drop-zone">
+                        <input type="file" id="fontFile" accept=".ttf, .otf">
+                        <p id="fileStatus">Click to browse font</p>
+                    </div>
+                </div>
+
+                <div class="group">
+                    <label>Single Export</label>
+                    <button id="downloadBtn" class="primary">Download Main PNG</button>
+                </div>
+
+                <div class="group bulk-section">
+                    <label>Collection Export (A-Z, 0-9, Symbols)</label>
+                    <p class="desc">Generate each character as a separate PNG file in a ZIP.</p>
+                    <button id="bulkDownloadBtn" class="secondary">Download .ZIP Assets</button>
+                </div>
+            </div>
+            
+            <div id="progressBox" class="progress-bar">
+                <div id="progressFill"></div>
+            </div>
+        </aside>
+
+        <main class="viewport">
+            <div class="canvas-container">
+                <div class="grid-overlay"></div>
+                <canvas id="textCanvas"></canvas>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
